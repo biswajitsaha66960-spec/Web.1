@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethelgard Virtual Museum</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for elegant UI elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        museum: {
+                            gold: '#D4AF37',
+                            dark: '#11141a',
+                            stone: '#1e232d',
+                            clay: '#8C6239'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+        .glass { background: rgba(17, 20, 26, 0.85); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-museum-dark text-gray-200 font-sans antialiased selection:bg-museum-gold selection:text-museum-dark">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-50 glass border-b border-gray-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <i data-lucide="landmark" class="w-8 h-8 text-museum-gold group-hover:scale-105 transition-transform"></i>
+                <span class="font-serif text-xl tracking-widest text-white uppercase">Aethelgard</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm tracking-wider uppercase font-medium">
+                <a href="#hero" class="text-museum-gold hover:text-white transition-colors">Home</a>
+                <a href="#navigation" class="text-gray-400 hover:text-museum-gold transition-colors">Exhibition Wings</a>
+                <a href="#collections" class="text-gray-400 hover:text-museum-gold transition-colors">Featured Art</a>
+                <a href="#about" class="text-gray-400 hover:text-museum-gold transition-colors">About</a>
+            </nav>
+
+            <button class="border border-museum-gold text-museum-gold hover:bg-museum-gold hover:text-museum-dark px-5 py-2 rounded-none text-xs tracking-widest uppercase font-semibold transition-all duration-300">
+                Book Virtual Tour
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 bg-[url('https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=1920')] bg-cover bg-center">
+        <div class="absolute inset-0 bg-gradient-to-t from-museum-dark via-museum-dark/70 to-transparent"></div>
+        <div class="relative max-w-4xl mx-auto px-6 text-center z-10 space-y-6">
+            <span class="inline-block text-museum-gold text-xs tracking-[0.3em] uppercase font-bold bg-museum-gold/10 px-4 py-1.5 border border-museum-gold/30">Digital Archive Initiative</span>
+            <h1 class="font-serif text-5xl md:text-7xl text-white font-normal leading-tight">
+                Where Antiquity Meets <br><span class="italic text-museum-gold">The Digital Age</span>
+            </h1>
+            <p class="text-gray-400 max-w-2xl mx-auto text-base md:text-lg font-light leading-relaxed">
+                Step inside a borderless repository of human culture. Explore curated halls of ancient civilizations, classical masterpieces, and timeless sculptures from anywhere in the world.
+            </p>
+            <div class="pt-4">
+                <a href="#navigation" class="inline-flex items-center space-x-2 bg-museum-gold text-museum-dark font-semibold tracking-wider uppercase text-xs px-8 py-4 hover:bg-white transition-colors group">
+                    <span>Enter the Exhibition</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE ROOM NAVIGATION & EXHIBITS -->
+    <section id="navigation" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <h2 class="font-serif text-3xl md:text-4xl text-white">Interactive Wing Navigator</h2>
+            <p class="text-gray-400 text-sm font-light">Select a virtual corridor below to warp straight into that department's primary showcase gallery.</p>
+            
+            <!-- Wing Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 pt-6">
+                <button onclick="switchWing('history', this)" class="wing-tab px-6 py-3 bg-museum-stone border border-museum-gold text-museum-gold text-xs tracking-wider uppercase font-semibold flex items-center space-x-2 transition-all">
+                    <i data-lucide="scroll" class="w-4 h-4"></i>
+                    <span>Ancient History</span>
+                </button>
+                <button onclick="switchWing('art', this)" class="wing-tab px-6 py-3 bg-museum-stone/40 border border-gray-800 text-gray-400 text-xs tracking-wider uppercase font-semibold flex items-center space-x-2 hover:border-gray-600 transition-all">
+                    <i data-lucide="palette" class="w-4 h-4"></i>
+                    <span>Fine Art Collections</span>
+                </button>
+                <button onclick="switchWing('sculpture', this)" class="wing-tab px-6 py-3 bg-museum-stone/40 border border-gray-800 text-gray-400 text-xs tracking-wider uppercase font-semibold flex items-center space-x-2 hover:border-gray-600 transition-all">
+                    <i data-lucide="shapes" class="w-4 h-4"></i>
+                    <span>Sculpture Yard</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- WING 1: ANCIENT HISTORY -->
+        <div id="wing-history" class="wing-content grid md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-museum-stone border border-gray-800/60 group hover:border-museum-gold/40 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1608938740523-289569260173?auto=format&fit=crop&q=80&w=800" alt="Egyptian Bust" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-museum-dark/80 text-museum-gold text-[10px] tracking-widest uppercase font-bold px-3 py-1 border border-museum-gold/20">Room 101</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-serif text-xl text-white group-hover:text-museum-gold transition-colors">The Bust of Nefertiti Replica</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">A detailed dynamic exploration of 14th-century BC Amarna period artistry, capturing the iconic royal matriarch.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="openModal('The Bust of Nefertiti Replica', 'Room 101 • Ancient Egypt', 'This digital model presents an intricate view of the iconic queen portraiture. Created during the New Kingdom era, it demonstrates the striking shift toward naturalism championed during Akhenaten\'s reign. The rendering highlights the original limestone composition and pigments.', 'https://images.unsplash.com/photo-1608938740523-289569260173?auto=format&fit=crop&q=80&w=800')" class="w-full text-center py-2.5 bg-museum-dark text-gray-300 hover:text-white hover:bg-museum-gold hover:text-museum-dark border border-gray-800 text-xs uppercase tracking-widest font-semibold transition-all">Inspect Exhibit</button>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-museum-stone border border-gray-800/60 group hover:border-museum-gold/40 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1560167824-74910d7e8e86?auto=format&fit=crop&q=80&w=800" alt="Roman Coin" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-museum-dark/80 text-museum-gold text-[10px] tracking-widest uppercase font-bold px-3 py-1 border border-museum-gold/20">Room 104</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-serif text-xl text-white group-hover:text-museum-gold transition-colors">Imperial Roman Denarius</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">Silver currency minted during the high empire era, featuring the profiles of legendary military leaders.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="openModal('Imperial Roman Denarius', 'Room 104 • Roman Antiquity', 'An exceptional artifact of monetary history. This pristine silver denarius acts as a portal into standard imperial propaganda networks, bearing structural weight in funding military expansions throughout Western Europe.', 'https://images.unsplash.com/photo-1560167824-74910d7e8e86?auto=format&fit=crop&q=80&w=800')" class="w-full text-center py-2.5 bg-museum-dark text-gray-300 hover:text-white hover:bg-museum-gold hover:text-museum-dark border border-gray-800 text-xs uppercase tracking-widest font-semibold transition-all">Inspect Exhibit</button>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-museum-stone border border-gray-800/60 group hover:border-museum-gold/40 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1599733589046-10c005739ef9?auto=format&fit=crop&q=80&w=800" alt="Greek Vase" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-museum-dark/80 text-museum-gold text-[10px] tracking-widest uppercase font-bold px-3 py-1 border border-museum-gold/20">Room 108</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-serif text-xl text-white group-hover:text-museum-gold transition-colors">Attic Black-Figure Amphora</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">Terracotta storage vessels depicting classic mythological encounters and Homeric narratives.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="openModal('Attic Black-Figure Amphora', 'Room 108 • Archaic Greece', 'Dating back to the late archaic period, this classic amphora displays intricate narrative illustrations. It details early heroic epic battles utilized for ritualistic wine presentation during high symposia.', 'https://images.unsplash.com/photo-1599733589046-10c005739ef9?auto=format&fit=crop&q=80&w=800')" class="w-full text-center py-2.5 bg-museum-dark text-gray-300 hover:text-white hover:bg-museum-gold hover:text-museum-dark border border-gray-800 text-xs uppercase tracking-widest font-semibold transition-all">Inspect Exhibit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WING 2: FINE ART (Hidden Initially) -->
+        <div id="wing-art" class="wing-content grid md:grid-cols-3 gap-8 hidden">
+            <!-- Card 1 -->
+            <div class="bg-museum-stone border border-gray-800/60 group hover:border-museum-gold/40 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&q=80&w=800" alt="Oil Painting" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-museum-dark/80 text-museum-gold text-[10px] tracking-widest uppercase font-bold px-3 py-1 border border-museum-gold/20">Gallery B</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-serif text-xl text-white group-hover:text-museum-gold transition-colors">Renaissance Chiaroscuro Studies</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">Deep dynamic tonal sketches exploring intense balances of light and structural oil shadow application.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="openModal('Renaissance Chiaroscuro Studies', 'Gallery B • Fine Art', 'This masterpiece collection presents complex handling of dramatic contrasts. The brushwork mirrors authentic High Renaissance processes designed to manifest profound volume.', 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&q=80&w=800')" class="w-full text-center py-2.5 bg-museum-dark text-gray-300 hover:text-white hover:bg-museum-gold hover:text-museum-dark border border-gray-800 text-xs uppercase tracking-widest font-semibold transition-all">Inspect Exhibit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WING 3: SCULPTURE (Hidden Initially) -->
+        <div id="wing-sculpture" class="wing-content grid md:grid-cols-3 gap-8 hidden">
+            <!-- Card 1 -->
+            <div class="bg-museum-stone border border-gray-800/60 group hover:border-museum-gold/40 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&q=80&w=800" alt="Marble Statue" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-museum-dark/80 text-museum-gold text-[10px] tracking-widest uppercase font-bold px-3 py-1 border border-museum-gold/20">The Atrium</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-serif text-xl text-white group-hover:text-museum-gold transition-colors">Winged Victory Textures</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed">A study of wind-swept drapery rendered cleanly into pure crystalline Mediterranean marble textures.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="openModal('Winged Victory Textures', 'The Atrium • Hellenistic Sculptures', 'Capturing sheer fluid motion within heavy solid stone, this exhibit displays advanced digital scans of dramatic structural forms popular across early Aegean sanctuaries.', 'https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&q=80&w=800')" class="w-full text-center py-2.5 bg-museum-dark text-gray-300 hover:text-white hover:bg-museum-gold hover:text-museum-dark border border-gray-800 text-xs uppercase tracking-widest font-semibold transition-all">Inspect Exhibit</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="border-gray-900 max-w-7xl mx-auto px-6">
+
+    <!-- ARTIFACT LIGHTBOX MODAL -->
+    <div id="artifact-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-museum-dark/95 backdrop-blur-md hidden transition-opacity duration-300 opacity-0">
+        <div class="bg-museum-stone max-w-3xl w-full border border-gray-800 relative flex flex-col md:flex-row shadow-2xl">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white bg-museum-dark p-2 border border-gray-800 hover:border-museum-gold transition-all z-10">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <!-- Image Area -->
+            <div class="w-full md:w-1/2 bg-black flex items-center">
+                <img id="modal-img" src="" alt="Artifact Close-up" class="w-full h-full object-cover">
+            </div>
+            
+            <!-- Information Content -->
+            <div class="w-full md:w-1/2 p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-3">
+                    <span id="modal-loc" class="text-museum-gold font-mono text-xs tracking-widest block uppercase"></span>
+                    <h3 id="modal-title" class="font-serif text-2xl text-white"></h3>
+                    <p id="modal-desc" class="text-gray-400 text-sm font-light leading-relaxed"></p>
+                </div>
+                
+                <div class="pt-4 border-t border-gray-800 flex items-center justify-between text-xs tracking-wider uppercase font-medium">
+                    <span class="text-gray-500">Resolution: <strong class="text-gray-300">4K Ultra-HD</strong></span>
+                    <button class="flex items-center space-x-1 text-museum-gold hover:text-white transition-colors">
+                        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                        <span>3D View</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="about" class="bg-black/40 py-12 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between text-gray-500 text-xs tracking-wider uppercase">
+            <p>&copy; 2026 Aethelgard Preservation Project. All Rights Reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-museum-gold transition-colors">Terms of Access</a>
+                <a href="#" class="hover:text-museum-gold transition-colors">Curatorial API</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Initialize Lucide SVG Icons instantly
+        lucide.createIcons();
+
+        // Interactive Floor Navigation / Tab Switcher
+        function switchWing(wingId, activeTab) {
+            // Hide all wings
+            document.querySelectorAll('.wing-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Show selected wing
+            document.getElementById(`wing-${wingId}`).classList.remove('hidden');
+            
+            // Reset all tab styling
+            document.querySelectorAll('.wing-tab').forEach(tab => {
+                tab.classList.remove('border-museum-gold', 'text-museum-gold', 'bg-museum-stone');
+                tab.classList.add('border-gray-800', 'text-gray-400', 'bg-museum-stone/40');
+            });
+            
+            // Apply active styles to clicked tab
+            activeTab.classList.remove('border-gray-800', 'text-gray-400', 'bg-museum-stone/40');
+            activeTab.classList.add('border-museum-gold', 'text-museum-gold', 'bg-museum-stone');
+        }
+
+        // Lightbox Modal Functions
+        const modal = document.getElementById('artifact-modal');
+        
+        function openModal(title, location, description, imageSrc) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-loc').innerText = location;
+            document.getElementById('modal-desc').innerText = description;
+            document.getElementById('modal-img').src = imageSrc;
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal when clicking backdrop area outside container
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>
